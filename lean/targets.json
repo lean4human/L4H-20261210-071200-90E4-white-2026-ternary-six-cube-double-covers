@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071200-90E4-white-2026-ternary-six-cube-double-covers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every exact double cover of $A$ have at least $64$ box occurrences? Equivalently, if $f(6)$ denotes the least size of such a cover, does $f(6)\\ge 2^6=64$ hold?",
+          "title": "White’s Ternary Double-Cover Conjecture in Dimension Six",
+          "value": "The dimension-six case tests the conjectured $2^d$ threshold at the first dimension left open by White’s bounds."
+        },
+        "zh": {
+          "statement": "$A$ 的每个恰好二重覆盖是否至少含有 $64$ 份盒子？等价地，记这类覆盖的最小大小为 $f(6)$，是否有 $f(6)\\ge 2^6=64$？",
+          "title": "White 的三元盒二重覆盖猜想（第六维）",
+          "value": "第六维是 White 的界尚未判定 $2^d$ 门槛的首个维度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Patrick White"
+        ],
+        "locator": "arXiv:2607.09014v1, §9, p. 9, the conjecture and the explicit discussion of f(6) ≥ 64. See §1.1, Definition 1.1, p. 1 and Question 1.2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "White attributes Question 1.2 to Leader, Milićević and Tan, who posed the uniform-cover question in greater generality. White conjectures the ternary inequality in §9. Theorem 5.2 gives the lower bound of 60 in dimension six, and Corollary 7.2 gives the upper bound of 81. At the cited TrureTuring revision, BoxCover.multiset_f6_ge_64 proves the dimension-six lower bound of 64 for finite multisets.",
+        "revision": "fcba198c3375e7c222be98db65205c22a47f04d8",
+        "sha256": "4341acf27ce72c0f44ab9b427915455e88cb85ddce3f588a48c6859d79318d35"
+      },
+      "state": "preparing",
+      "target_digest": "28313959f8731e194cd80c7243811294b817c688799955c5e7f01734585d5f32"
+    }
+  }
 }
