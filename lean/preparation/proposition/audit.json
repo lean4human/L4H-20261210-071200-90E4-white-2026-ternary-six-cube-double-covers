@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All six-coordinate words are available, including constant words and words with repeated coordinate values.",
+      "clause": "ternary-six-cube",
+      "conclusion": "The lower bound applies to covers of this full cube of 729 points and takes the same fixed point domain in every cover.",
+      "definitions": "Fin 6 → Fin 3 is the Cartesian sixth power of Fin 3, whose three values correspond to 0, 1 and 2 in the paper.",
+      "dependencies": "The identification uses the finite types Fin 6 and Fin 3 and the ordinary function type provided by the Lean environment.",
+      "hypotheses": "The ambient alphabet and dimension are fixed in the types of the points, so there is no additional input set or variable dimension.",
+      "nonvacuity": "The all-zero word is a point of this cube, and White’s Corollary 7.2 supplies an exact double cover of the full cube.",
+      "quantifiers": "The coordinate index has exactly six values and the point quantifier ranges over every function from those indices into the three-symbol alphabet.",
+      "scope_and_credit": "White’s §1.1 defines the ternary alphabet in general dimension, and the frozen cover claim uses the dimension highlighted in §9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton and a two-element side are both admissible. An empty side or a full three-element side violates the corresponding field.",
+      "clause": "proper-coordinate-sides",
+      "conclusion": "The cardinality bound is taken over proper sub-boxes in White’s coordinatewise sense, so only permitted products are counted.",
+      "definitions": "A side is a finite subset of Fin 3. Nonempty excludes the empty set, and inequality with Finset.univ excludes the whole alphabet.",
+      "dependencies": "The side conditions are explicit fields of WhiteSixBox with Finset.Nonempty and Finset.univ from Mathlib.",
+      "hypotheses": "Each box must satisfy both restrictions on each of its six sides. A side may contain either one or two alphabet elements.",
+      "nonvacuity": "Taking singleton sides in every coordinate gives an admissible box. White’s 81-occurrence construction also uses only proper sides.",
+      "quantifiers": "Both side restrictions hold for every coordinate index i of each box occurrence in the cover.",
+      "scope_and_credit": "These are White’s proper-sub-box conditions in §1.1, specialized to six coordinates without imposing any uniform side size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A product of six singleton sides has one point. If any coordinate of a point falls outside its side, that point contributes zero for the box.",
+      "clause": "cartesian-product",
+      "conclusion": "The incidence predicate used in the count is membership in this Cartesian product of six sides.",
+      "definitions": "Fintype.piFinset forms all functions whose values belong to their respective coordinate finsets, giving the stated Cartesian product.",
+      "dependencies": "The product representation comes from Mathlib’s Fintype.piFinset. The count uses membership in WhiteSixBox.pts.",
+      "hypotheses": "The product uses the six sides of that occurrence, each carrying the nonempty and proper conditions of WhiteSixBox.",
+      "nonvacuity": "Singleton coordinate sides produce a one-point product, and the paper’s construction demonstrates that products can cover the entire cube twice.",
+      "quantifiers": "For each box and point, membership in the box holds exactly when the point’s value lies in the chosen side at every coordinate.",
+      "scope_and_credit": "White’s §1.1 uses coordinate products as the admissible boxes. The Lean definition instantiates those products in dimension six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two equal copies contribute two at their common points. A third copy of a nonempty box already exceeds the permitted count at those points.",
+      "clause": "finite-multiset-occurrences",
+      "conclusion": "At least 64 occurrences are required, with copies counted separately in the total size as well as at each point.",
+      "definitions": "Multiset retains duplicated entries. Its countP counts each occurrence satisfying membership, and its card counts all occurrences.",
+      "dependencies": "The statement uses the standard Multiplicity semantics of Mathlib’s Multiset.countP and Multiset.card, with no restriction to a Finset.",
+      "hypotheses": "Any repeated box contributes its full multiplicity at each point it contains, and the resulting total must be two at every point.",
+      "nonvacuity": "The finite multiset model admits the exact cover in Corollary 7.2 and allows repeated copies whenever the pointwise equality is respected.",
+      "quantifiers": "The outer quantifier ranges over every finite multiset of proper boxes. Each occurrence of a box belongs to that quantified collection.",
+      "scope_and_credit": "Definition 1.1 explicitly says counted with multiplicity. This is also the scope of TrureTuring’s registered multiset declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A missing point gives count zero. A point with three contributions invalidates the cover even when every other point has count two.",
+      "clause": "exact-pointwise-two",
+      "conclusion": "Every multiset satisfying the pointwise count equality is subject to the bound 64 ≤ boxes.card.",
+      "definitions": "The predicate given to countP is membership of x in the product of sides of the corresponding box occurrence.",
+      "dependencies": "The implication relies on the stated count equality and on the coordinatewise proper side fields of the box type.",
+      "hypotheses": "Exact double coverage means equality with two at each point. Counts of zero, one or three all fail this hypothesis.",
+      "nonvacuity": "The explicit construction in §7, Corollary 7.2 realizes exact multiplicity two throughout the six-dimensional ambient cube.",
+      "quantifiers": "The equality is required for every point x, for the same multiset of boxes chosen by the outer universal quantifier.",
+      "scope_and_credit": "The exact pointwise multiplicity is White’s Definition 1.1 condition and agrees with the premise of the pinned multiset theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cover with 63 or fewer occurrences would refute the proposition. A cover with exactly 64 occurrences satisfies the bound.",
+      "clause": "dimension-six-threshold",
+      "conclusion": "The positive claim has the direction 64 ≤ boxes.card, which is the numerical form of f(6) ≥ 2^6.",
+      "definitions": "White’s f(6) is the minimum number of box occurrences. Lean expresses the lower bound on all attainable sizes through Multiset.card.",
+      "dependencies": "Corollary 7.2 supports the equivalence with the minimum formulation. The Lean target states the universal lower bound directly, with only Mathlib imports.",
+      "hypotheses": "The Lean implication assumes the sides are admissible and each point is covered exactly twice. White’s construction gives existence for the minimum interpretation.",
+      "nonvacuity": "The 81-box construction makes the set of attainable natural-number sizes nonempty. Well-ordering gives the minimum used in the manuscript.",
+      "quantifiers": "The universal statement bounds every attainable exact cover size, so it also bounds the least such size.",
+      "scope_and_credit": "White identifies the six-dimensional threshold in §9 and proves the weaker lower bound of 60 in Theorem 5.2. The pinned TrureTuring declaration proves the 64 bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cdda6bc1b93c9a7b7146c1f8e416d91a0869feca98e66402ab1485fddbabe56",
+  "repository": "lean4human/L4H-20261210-071200-90E4-white-2026-ternary-six-cube-double-covers",
+  "reviewer_operation": "site-review-wAUYCmBJdT8LpdIqXNgcYTS_jrEx3rTG-WStA2lhvQM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the six-coordinate ternary ambient space, the nonempty proper sides and their Cartesian product, the finite multiset with repeats counted, the exact pointwise multiplicity, and the 64-occurrence threshold. The frozen Target.lean represents every one of these conditions and concludes the universal lower bound in the same direction. White’s §1.1 fixes the definitions, §9 singles out the six-dimensional threshold, and Corollary 7.2 supplies existence for the equivalent minimum formulation.",
+  "source_digest": "4341acf27ce72c0f44ab9b427915455e88cb85ddce3f588a48c6859d79318d35",
+  "target_id": "proposition"
+}

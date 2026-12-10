@@ -24,6 +24,30 @@
           "value": "第六维是 White 的界尚未判定 $2^d$ 门槛的首个维度。"
         }
       },
+      "review": {
+        "boundary_cases": "All six sides may be singletons. Empty sides and full-alphabet sides are excluded coordinatewise. Repeated occurrences remain distinct contributions. The empty multiset has count zero at every point and fails the count-two premise. Cardinality 64 is allowed.",
+        "correspondence": {
+          "conclusion": "The cardinality of the multiset is at least 64. White’s 81-occurrence construction ensures that the minimum exists, so the universal lower bound is equivalent to f(6) ≥ 64.",
+          "correspondence": "Fin 6 and Fin 3 give the coordinate index and alphabet. Fintype.piFinset gives the product, Multiset.countP gives the exact incidence count, and Multiset.card gives the total number of occurrences.",
+          "definitions": "A point is a six-coordinate word over three symbols. Each proper box is a Cartesian product with every side a nonempty proper subset of the alphabet. The cover is a finite multiset of boxes.",
+          "hypotheses": "For every point of the ternary six-cube, the count of containing occurrences in the multiset equals two. The type of each box enforces the side conditions.",
+          "reviewer": "site-review-wAUYCmBJdT8LpdIqXNgcYTS_jrEx3rTG-WStA2lhvQM",
+          "scope": "The theorem is the dimension-six threshold singled out by White in §9. White’s all-dimensions question, the exact value of f(6), and the broader uniform-cover questions have their own source coordinates.",
+          "source_statement": "White’s arXiv:2607.09014v1, §9, first two paragraphs, specializes the ternary inequality in Question 1.2 to the explicit threshold f(6) ≥ 64. Definition 1.1 specifies exact double coverage by a finite multiset."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite types, finite products, multisets and counting. Its statement is unconditional under the explicit cover premise. The separately pinned proof calls BoxCover.multiset_f6_ge_64.",
+        "domains": "Points have type Fin 6 → Fin 3 and boxes have six finite sides of size one or two. Covers range over all finite multisets of such boxes, with arbitrary repetitions subject to exact multiplicity.",
+        "evidence": {
+          "audit_sha256": "ea9e82ccfe26ef0a2467da021dde3751cb3b6f4f477b3bf9206590bafdd1801a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cdda6bc1b93c9a7b7146c1f8e416d91a0869feca98e66402ab1485fddbabe56"
+        },
+        "nonvacuity": "White’s Corollary 7.2 supplies an 81-occurrence exact double cover in dimension six, so the set of attainable sizes is nonempty and has a least natural number.",
+        "preparer": "site-publication-fcba198c3375e7c222be98db65205c22a47f04d8",
+        "reviewer": "site-review-wAUYCmBJdT8LpdIqXNgcYTS_jrEx3rTG-WStA2lhvQM",
+        "source_sha256": "4341acf27ce72c0f44ab9b427915455e88cb85ddce3f588a48c6859d79318d35",
+        "target_digest": "28313959f8731e194cd80c7243811294b817c688799955c5e7f01734585d5f32"
+      },
       "source": {
         "authors": [
           "Patrick White"
@@ -34,7 +58,7 @@
         "revision": "fcba198c3375e7c222be98db65205c22a47f04d8",
         "sha256": "4341acf27ce72c0f44ab9b427915455e88cb85ddce3f588a48c6859d79318d35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28313959f8731e194cd80c7243811294b817c688799955c5e7f01734585d5f32"
     }
   }
