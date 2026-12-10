@@ -10,7 +10,13 @@ theorem wishpool_solution : wishpool_target_prop := by
   have hcover (x : BoxCover.Point 6) :
       (boxes.map toUpstreamBox).countP (fun b => x ∈ b.pts) = 2 := by
     rw [Multiset.countP_map]
-    simpa only [Function.comp_apply, BoxCover.Box.pts, WhiteSixBox.pts,
-      toUpstreamBox] using h x
+    calc
+      _ = (boxes.filter fun b => x ∈ b.pts).card := by
+        refine congrArg Multiset.card (Multiset.filter_congr ?_)
+        intro b _
+        exact (BoxCover.Box.mem_pts (toUpstreamBox b) x).trans
+          (Fintype.mem_piFinset (t := b.side) (f := x)).symm
+      _ = 2 := by
+        simpa only [Multiset.countP_eq_card_filter] using h x
   simpa only [Multiset.card_map] using
     BoxCover.multiset_f6_ge_64 (boxes.map toUpstreamBox) hcover
