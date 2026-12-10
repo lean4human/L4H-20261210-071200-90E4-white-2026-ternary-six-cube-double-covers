@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=\\{0,1,2\\}^{6}$.",
+      "id": "ternary-six-cube",
+      "lean_fragment": "Fin 6 → Fin 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each $S_i$ is a nonempty proper subset of $\\{0,1,2\\}$",
+      "id": "proper-coordinate-sides",
+      "lean_fragment": "side : Fin 6 → Finset (Fin 3)\n  side_nonempty : ∀ i, (side i).Nonempty\n  side_proper : ∀ i, side i ≠ Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proper sub-box is a product $S_1\\times\\cdots\\times S_6$",
+      "id": "cartesian-product",
+      "lean_fragment": "def WhiteSixBox.pts (box : WhiteSixBox) : Finset (Fin 6 → Fin 3) :=\n  Fintype.piFinset box.side",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count repeated copies separately both at each point and in the size of the multiset.",
+      "id": "finite-multiset-occurrences",
+      "lean_fragment": "∀ boxes : Multiset WhiteSixBox,\n    (∀ x : Fin 6 → Fin 3, boxes.countP (fun b => x ∈ b.pts) = 2) →\n      64 ≤ boxes.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every point of $A$ belongs to exactly two box occurrences",
+      "id": "exact-pointwise-two",
+      "lean_fragment": "(∀ x : Fin 6 → Fin 3, boxes.countP (fun b => x ∈ b.pts) = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, if $f(6)$ denotes the least size of such a cover, does $f(6)\\ge 2^6=64$ hold?",
+      "id": "dimension-six-threshold",
+      "lean_fragment": "64 ≤ boxes.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fcba198c3375e7c222be98db65205c22a47f04d8",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes White’s dimension-six inequality as a lower bound on the number of occurrences in every exact double cover. The fixed TrureTuring theorem supplies this lower bound in the multiset model.",
+      "credit": "Patrick White states the ternary conjecture and singles out dimension six in §9. He credits Leader, Milićević and Tan for the broader uniform-cover question. White proves the bounds 60 and 81 in v1. TrureTuring supplies the formal proof of the 64 bound, using the aggregation lemma from White’s companion development.",
+      "motivation": "Dimension six is the first ternary case for which White’s v1 bounds leave the conjectured threshold of 64 undecided. His construction and lower bound give 60 ≤ f(6) ≤ 81 and place the threshold inside that interval.",
+      "statement": "Does every exact double cover of $A$ have at least $64$ box occurrences? Equivalently, if $f(6)$ denotes the least size of such a cover, does $f(6)\\ge 2^6=64$ hold?",
+      "title": "White’s Ternary Double-Cover Conjecture in Dimension Six"
+    },
+    "zh": {
+      "contribution": "冻结命题把 White 的六维不等式写为对所有恰好二重覆盖的盒子出现次数下界。固定的 TrureTuring 定理在多重集模型中给出该下界。",
+      "credit": "Patrick White 在第 9 节明确提出三元猜想并讨论六维。他将更广的统一重数覆盖问题归于 Leader、Milićević 与 Tan。v1 的 60 下界和 81 上界由 White 给出。TrureTuring 证明了 64 下界，并使用 White 配套形式化中的聚合引理。",
+      "motivation": "第六维是 White 的 v1 界首次未能判定猜想门槛的维度。论文的下界与构造给出 60 ≤ f(6) ≤ 81，门槛 64 位于此区间内。",
+      "statement": "$A$ 的每个恰好二重覆盖是否至少含有 $64$ 份盒子？等价地，记这类覆盖的最小大小为 $f(6)$，是否有 $f(6)\\ge 2^6=64$？",
+      "title": "White 的三元盒二重覆盖猜想（第六维）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071200-90E4-white-2026-ternary-six-cube-double-covers",
+  "review_scope": {
+    "boundary_cases": "All six sides may be singletons. Empty sides and full-alphabet sides are excluded coordinatewise. Repeated occurrences remain distinct contributions. The empty multiset has count zero at every point and fails the count-two premise. Cardinality 64 is allowed.",
+    "correspondence": {
+      "conclusion": "The cardinality of the multiset is at least 64. White’s 81-occurrence construction ensures that the minimum exists, so the universal lower bound is equivalent to f(6) ≥ 64.",
+      "correspondence": "Fin 6 and Fin 3 give the coordinate index and alphabet. Fintype.piFinset gives the product, Multiset.countP gives the exact incidence count, and Multiset.card gives the total number of occurrences.",
+      "definitions": "A point is a six-coordinate word over three symbols. Each proper box is a Cartesian product with every side a nonempty proper subset of the alphabet. The cover is a finite multiset of boxes.",
+      "hypotheses": "For every point of the ternary six-cube, the count of containing occurrences in the multiset equals two. The type of each box enforces the side conditions.",
+      "reviewer": "site-review-wAUYCmBJdT8LpdIqXNgcYTS_jrEx3rTG-WStA2lhvQM",
+      "scope": "The theorem is the dimension-six threshold singled out by White in §9. White’s all-dimensions question, the exact value of f(6), and the broader uniform-cover questions have their own source coordinates.",
+      "source_statement": "White’s arXiv:2607.09014v1, §9, first two paragraphs, specializes the ternary inequality in Question 1.2 to the explicit threshold f(6) ≥ 64. Definition 1.1 specifies exact double coverage by a finite multiset."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite types, finite products, multisets and counting. Its statement is unconditional under the explicit cover premise. The separately pinned proof calls BoxCover.multiset_f6_ge_64.",
+    "domains": "Points have type Fin 6 → Fin 3 and boxes have six finite sides of size one or two. Covers range over all finite multisets of such boxes, with arbitrary repetitions subject to exact multiplicity.",
+    "nonvacuity": "White’s Corollary 7.2 supplies an 81-occurrence exact double cover in dimension six, so the set of attainable sizes is nonempty and has a least natural number.",
+    "preparer": "site-publication-fcba198c3375e7c222be98db65205c22a47f04d8",
+    "reviewer": "site-review-wAUYCmBJdT8LpdIqXNgcYTS_jrEx3rTG-WStA2lhvQM",
+    "source_sha256": "4341acf27ce72c0f44ab9b427915455e88cb85ddce3f588a48c6859d79318d35",
+    "target_digest": "28313959f8731e194cd80c7243811294b817c688799955c5e7f01734585d5f32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Patrick White"
+    ],
+    "locator": "arXiv:2607.09014v1, §9, p. 9, the conjecture and the explicit discussion of f(6) ≥ 64. See §1.1, Definition 1.1, p. 1 and Question 1.2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "White attributes Question 1.2 to Leader, Milićević and Tan, who posed the uniform-cover question in greater generality. White conjectures the ternary inequality in §9. Theorem 5.2 gives the lower bound of 60 in dimension six, and Corollary 7.2 gives the upper bound of 81. At the cited TrureTuring revision, BoxCover.multiset_f6_ge_64 proves the dimension-six lower bound of 64 for finite multisets.",
+    "revision": "fcba198c3375e7c222be98db65205c22a47f04d8",
+    "sha256": "4341acf27ce72c0f44ab9b427915455e88cb85ddce3f588a48c6859d79318d35"
+  },
+  "source_digest": "4341acf27ce72c0f44ab9b427915455e88cb85ddce3f588a48c6859d79318d35",
+  "sources": {
+    "README.md": {
+      "sha256": "4341acf27ce72c0f44ab9b427915455e88cb85ddce3f588a48c6859d79318d35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A proper box in the ternary six-cube. -/\nstructure WhiteSixBox where\n  side : Fin 6 → Finset (Fin 3)\n  side_nonempty : ∀ i, (side i).Nonempty\n  side_proper : ∀ i, side i ≠ Finset.univ\n\n/-- The Cartesian product of the six sides. -/\ndef WhiteSixBox.pts (box : WhiteSixBox) : Finset (Fin 6 → Fin 3) :=\n  Fintype.piFinset box.side\n\n/-- Every exact double cover has at least 64 box occurrences. -/\ndef wishpool_target_prop : Prop :=\n  ∀ boxes : Multiset WhiteSixBox,\n    (∀ x : Fin 6 → Fin 3, boxes.countP (fun b => x ∈ b.pts) = 2) →\n      64 ≤ boxes.card\n",
+    "state": "preparing",
+    "target_digest": "28313959f8731e194cd80c7243811294b817c688799955c5e7f01734585d5f32"
+  },
+  "target_id": "proposition"
+}
